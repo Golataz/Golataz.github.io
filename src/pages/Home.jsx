@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Logo from '../components/Logo.jsx'
 
 export default function Home() {
@@ -12,9 +13,10 @@ export default function Home() {
       <section className="card">
         <h2>Willkommen</h2>
         <p>
-          Das ist die neue Vereinsseite. Aktuell sind Registrierung, Login und die Rollenverwaltung fertig.
-          Kader, Ergebnisse, Aufstellung, Taktikfeld und die „Tägliche Tröte“ kommen in den nächsten Ausbaustufen.
+          Das ist die neue Vereinsseite. Fertig sind Registrierung, Login, die Rollenverwaltung und der Spielerkader.
+          Ergebnisse, Aufstellung, Taktikfeld und die „Tägliche Tröte“ kommen in den nächsten Ausbaustufen.
         </p>
+        <Link className="btn" to="/kader">Zum Kader</Link>
       </section>
     </>
   )

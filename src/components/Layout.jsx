@@ -15,6 +15,7 @@ export default function Layout() {
         </NavLink>
         <nav className="nav">
           <NavLink to="/" end>Start</NavLink>
+          <NavLink to="/kader">Kader</NavLink>
           {user ? <NavLink to="/konto">Konto</NavLink> : <NavLink to="/login">Login</NavLink>}
           {hasRole('admin') && <NavLink to="/admin">Admin</NavLink>}
         </nav>
