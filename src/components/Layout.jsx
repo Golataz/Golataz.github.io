@@ -1,0 +1,37 @@
+import { NavLink, Outlet } from 'react-router-dom'
+import Logo from './Logo.jsx'
+import { useAuth } from '../auth/AuthContext.jsx'
+import { supabaseConfigured } from '../lib/supabase.js'
+
+export default function Layout() {
+  const { user, hasRole } = useAuth()
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <NavLink to="/" className="brand">
+          <Logo size={38} />
+          <span>Alle Lieben Tom</span>
+        </NavLink>
+        <nav className="nav">
+          <NavLink to="/" end>Start</NavLink>
+          {user ? <NavLink to="/konto">Konto</NavLink> : <NavLink to="/login">Login</NavLink>}
+          {hasRole('admin') && <NavLink to="/admin">Admin</NavLink>}
+        </nav>
+      </header>
+
+      {!supabaseConfigured && (
+        <div className="notice error">
+          Supabase ist nicht verbunden. Es fehlen die Einstellungen VITE_SUPABASE_URL und VITE_SUPABASE_KEY.
+          Login und Rollen funktionieren erst, wenn sie gesetzt sind.
+        </div>
+      )}
+
+      <main className="content">
+        <Outlet />
+      </main>
+
+      <footer className="footer">Alle Lieben Tom · EA FC 27 Pro Clubs</footer>
+    </div>
+  )
+}
