@@ -20,6 +20,7 @@ export default function Layout() {
           <NavLink to="/ergebnisse">Ergebnisse</NavLink>
           <NavLink to="/statistik">Statistiken</NavLink>
           <NavLink to="/taktik">Taktik</NavLink>
+          <NavLink to="/troete">Tröte</NavLink>
           {user ? <NavLink to="/konto">Konto</NavLink> : <NavLink to="/login">Login</NavLink>}
           {hasRole('admin') && <NavLink to="/admin">Admin</NavLink>}
         </nav>

@@ -2,7 +2,7 @@
 export const ROLES = [
   { key: 'admin', label: 'Admin', desc: 'Rollen vergeben, Vereinsdaten ändern, alles verwalten' },
   { key: 'trainer', label: 'Trainer', desc: 'Kader, Spiele, Statistiken, Aufstellung und Taktik bearbeiten' },
-  { key: 'reporter', label: 'Reporter', desc: 'Artikel der „Täglichen Tröte“ schreiben' },
+  { key: 'reporter', label: 'Reporter', desc: 'Artikel der „Täglichen Tröte“ schreiben und veröffentlichen' },
   { key: 'player', label: 'Spieler', desc: 'Eigenes Profil pflegen, Taktikpläne ansehen' },
 ]
 

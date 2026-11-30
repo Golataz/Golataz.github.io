@@ -14,6 +14,9 @@ import Stats from './pages/Stats.jsx'
 import PlayerStats from './pages/PlayerStats.jsx'
 import TacticsList from './pages/TacticsList.jsx'
 import TacticsEditor from './pages/TacticsEditor.jsx'
+import Magazine from './pages/Magazine.jsx'
+import ArticleView from './pages/ArticleView.jsx'
+import ArticleEdit from './pages/ArticleEdit.jsx'
 
 export default function App() {
   return (
@@ -53,6 +56,24 @@ export default function App() {
         />
         <Route path="/taktik/vorlage/:tplId" element={<TacticsEditor />} />
         <Route path="/taktik/szenario/:id" element={<TacticsEditor />} />
+        <Route path="/troete" element={<Magazine />} />
+        <Route
+          path="/troete/neu"
+          element={
+            <RequireRole roles={['admin', 'trainer', 'reporter']}>
+              <ArticleEdit />
+            </RequireRole>
+          }
+        />
+        <Route path="/troete/:id" element={<ArticleView />} />
+        <Route
+          path="/troete/:id/bearbeiten"
+          element={
+            <RequireRole roles={['admin', 'trainer', 'reporter']}>
+              <ArticleEdit />
+            </RequireRole>
+          }
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/konto" element={<Account />} />
         <Route

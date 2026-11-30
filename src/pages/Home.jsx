@@ -13,10 +13,11 @@ export default function Home() {
       <section className="card">
         <h2>Willkommen</h2>
         <p>
-          Das ist die neue Vereinsseite. Fertig sind Registrierung, Login, die Rollenverwaltung und der Spielerkader.
-          Ergebnisse, Aufstellung, Taktikfeld und die „Tägliche Tröte“ kommen in den nächsten Ausbaustufen.
+          Das ist die Vereinsseite von Alle Lieben Tom: Kader, Aufstellung, Ergebnisse, Statistiken, Taktikboard
+          und unser Magazin, die „Tägliche Tröte“.
         </p>
-        <Link className="btn" to="/kader">Zum Kader</Link>
+        <Link className="btn" to="/troete">Zur Täglichen Tröte</Link>{' '}
+        <Link className="btn secondary" to="/kader">Zum Kader</Link>
       </section>
     </>
   )
