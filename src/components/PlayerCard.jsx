@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { photoUrl } from '../lib/players.js'
 import { positionInfo } from '../lib/positions.js'
 
@@ -26,7 +27,9 @@ export default function PlayerCard({ player, canEdit, onEdit, onDelete }) {
         )}
       </div>
 
-      <h3 className="player-name">{player.name}</h3>
+      <h3 className="player-name">
+        <Link to={'/statistik/spieler/' + player.id} className="plain-link" title="Statistiken ansehen">{player.name}</Link>
+      </h3>
       <span className="chip on" title={pos?.label}>{player.player_position}</span>
       <p className="muted">{pos?.label}</p>
 

@@ -10,6 +10,8 @@ import Lineup from './pages/Lineup.jsx'
 import Results from './pages/Results.jsx'
 import MatchReport from './pages/MatchReport.jsx'
 import MatchEdit from './pages/MatchEdit.jsx'
+import Stats from './pages/Stats.jsx'
+import PlayerStats from './pages/PlayerStats.jsx'
 
 export default function App() {
   return (
@@ -19,6 +21,8 @@ export default function App() {
         <Route path="/kader" element={<Squad />} />
         <Route path="/aufstellung" element={<Lineup />} />
         <Route path="/ergebnisse" element={<Results />} />
+        <Route path="/statistik" element={<Stats />} />
+        <Route path="/statistik/spieler/:id" element={<PlayerStats />} />
         <Route
           path="/ergebnisse/neu"
           element={
