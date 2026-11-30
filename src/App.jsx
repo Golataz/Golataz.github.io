@@ -12,6 +12,8 @@ import MatchReport from './pages/MatchReport.jsx'
 import MatchEdit from './pages/MatchEdit.jsx'
 import Stats from './pages/Stats.jsx'
 import PlayerStats from './pages/PlayerStats.jsx'
+import TacticsList from './pages/TacticsList.jsx'
+import TacticsEditor from './pages/TacticsEditor.jsx'
 
 export default function App() {
   return (
@@ -40,6 +42,17 @@ export default function App() {
             </RequireRole>
           }
         />
+        <Route path="/taktik" element={<TacticsList />} />
+        <Route
+          path="/taktik/neu"
+          element={
+            <RequireRole roles={['admin', 'trainer']}>
+              <TacticsEditor />
+            </RequireRole>
+          }
+        />
+        <Route path="/taktik/vorlage/:tplId" element={<TacticsEditor />} />
+        <Route path="/taktik/szenario/:id" element={<TacticsEditor />} />
         <Route path="/login" element={<Login />} />
         <Route path="/konto" element={<Account />} />
         <Route

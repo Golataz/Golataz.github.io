@@ -273,3 +273,60 @@ input[type="datetime-local"] { color-scheme: dark; }
 .profile-head h2 { margin: 0 0 4px; overflow-wrap: anywhere; }
 .profile-head p { margin: 0; }
 .avatar.big { width: 84px; height: 84px; font-size: 28px; }
+
+/* ===== Phase 6: Taktikboard ===== */
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.chip-row .chip, .tb-toolbar .chip { margin-right: 0; display: inline-flex; align-items: center; gap: 6px; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
+.chip.on .swatch { outline: 1px solid var(--accent-dark); }
+.tag-template { background: #14283a; border-color: #2c5a85; color: #bfe0ff; }
+.tag-own { background: #0f2c20; border-color: var(--accent); color: #c9f7de; }
+.tag-warn { background: #33280f; border-color: var(--warn); color: #ffe6ae; }
+.page-head + .chip-row { margin-top: 14px; }
+.chip-row ~ .group-title { margin-top: 22px; }
+.tactic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-bottom: 8px; }
+.tactic-card { display: flex; flex-direction: column; gap: 10px; padding: 10px; color: var(--text); transition: border-color .15s, transform .15s; }
+.tactic-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tactic-preview { border-radius: 10px; overflow: hidden; background: #0b1410; }
+.tactic-info h3 { margin: 0 0 6px; font-size: 16px; }
+.tactic-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tactic-desc { margin: 8px 0 0; font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.tb-layout { display: grid; gap: 16px; margin-top: 12px; }
+@media (min-width: 960px) { .tb-layout { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } }
+.tb-main { min-width: 0; }
+.tb-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.tb-board { max-width: 640px; margin: 0 auto; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.tb-hint { font-size: 13px; text-align: center; margin: 8px 0 0; }
+.tb-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.tb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.tb-side { display: grid; gap: 14px; }
+.tb-panel { display: grid; gap: 10px; }
+.tb-panel h3 { margin: 0; font-size: 15px; }
+.tb-panel .btn { margin-top: 0; }
+.tb-panel .field { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.tb-panel input, .tb-panel textarea {
+  width: 100%; font: inherit; color: var(--text); background: var(--panel2);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; box-sizing: border-box;
+}
+.tb-panel input:focus, .tb-panel textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tb-panel .tb-actions { margin: 0; }
+.tb-panel .muted { margin: 0; font-size: 12px; }
+
+.tb-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.tb-svg.editable { touch-action: none; }
+.tb-svg.editable.mode-select .tb-marker { cursor: grab; }
+.tb-svg.editable:not(.mode-select) { cursor: crosshair; }
+.tb-svg.preview { pointer-events: none; }
+.tb-outside { fill: #0b1410; }
+.tb-grass-a { fill: #1d6a3a; }
+.tb-grass-b { fill: #197035; }
+.tb-goal { fill: rgba(255,255,255,.18); stroke: rgba(255,255,255,.85); stroke-width: 3; }
+.tb-own { fill: var(--accent); stroke: #fff; stroke-width: 3; }
+.tb-opp { fill: #c43b4b; stroke: #fff; stroke-width: 3; }
+.tb-ball { fill: #fff; stroke: #111; stroke-width: 3; }
+.tb-ball-dot { fill: #111; }
+.tb-sel { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 8 6; }
+.tb-num { fill: var(--accent-dark); font-family: system-ui, sans-serif; font-weight: 800; pointer-events: none; }
+.tb-opp ~ .tb-num { fill: #fff; }
+.tb-name { fill: #fff; font: 700 20px system-ui, sans-serif; paint-order: stroke; stroke: rgba(0,0,0,.75); stroke-width: 5px; pointer-events: none; }
