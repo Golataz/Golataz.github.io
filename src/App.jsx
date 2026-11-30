@@ -6,6 +6,7 @@ import Login from './pages/Login.jsx'
 import Account from './pages/Account.jsx'
 import Admin from './pages/Admin.jsx'
 import Squad from './pages/Squad.jsx'
+import Lineup from './pages/Lineup.jsx'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/kader" element={<Squad />} />
+        <Route path="/aufstellung" element={<Lineup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/konto" element={<Account />} />
         <Route
