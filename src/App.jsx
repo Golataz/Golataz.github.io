@@ -7,6 +7,9 @@ import Account from './pages/Account.jsx'
 import Admin from './pages/Admin.jsx'
 import Squad from './pages/Squad.jsx'
 import Lineup from './pages/Lineup.jsx'
+import Results from './pages/Results.jsx'
+import MatchReport from './pages/MatchReport.jsx'
+import MatchEdit from './pages/MatchEdit.jsx'
 
 export default function App() {
   return (
@@ -15,6 +18,24 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/kader" element={<Squad />} />
         <Route path="/aufstellung" element={<Lineup />} />
+        <Route path="/ergebnisse" element={<Results />} />
+        <Route
+          path="/ergebnisse/neu"
+          element={
+            <RequireRole roles={['admin', 'trainer']}>
+              <MatchEdit />
+            </RequireRole>
+          }
+        />
+        <Route path="/ergebnisse/:id" element={<MatchReport />} />
+        <Route
+          path="/ergebnisse/:id/bearbeiten"
+          element={
+            <RequireRole roles={['admin', 'trainer']}>
+              <MatchEdit />
+            </RequireRole>
+          }
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/konto" element={<Account />} />
         <Route
