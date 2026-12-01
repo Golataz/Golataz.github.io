@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabaseConfigured } from '../lib/supabase.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import { listPlayers } from '../lib/players.js'
+import { loadEaSettings } from '../lib/ea.js'
 import { buildRanking, computePlayerStats, computeTeamStats, formatDiff, formatPercent, loadStatsData } from '../lib/stats.js'
 
 const COLUMNS = [
@@ -51,6 +52,7 @@ export default function Stats() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [sort, setSort] = useState({ key: 'games', dir: 'desc' })
+  const [ea, setEa] = useState(null) // EA-Club-Einstellungen (nur für den Link zur Clubseite)
 
   useEffect(() => {
     if (!supabaseConfigured) {
@@ -61,6 +63,11 @@ export default function Stats() {
       .then(([players, { matches, stats, clubBaseline, playerBaselines }]) => setData({ players, matches, stats, clubBaseline, playerBaselines }))
       .catch((e) => setError('Die Statistiken konnten nicht geladen werden: ' + e.message))
       .finally(() => setLoading(false))
+  }, [])
+
+  useEffect(() => {
+    if (!supabaseConfigured) return
+    loadEaSettings().then(setEa).catch(() => {}) // der Link ist optional, Fehler sind egal
   }, [])
 
   const team = useMemo(() => (data ? computeTeamStats(data.matches, data.clubBaseline) : null), [data])
@@ -95,7 +102,19 @@ export default function Stats() {
             Geplante Spiele zählen nicht.
           </p>
         </div>
-        {hasRole('admin') && <Link className="btn secondary" to="/admin/statistik">Gesamtwerte bearbeiten</Link>}
+        <div className="page-head-actions">
+          {ea?.club_id && (
+            <a
+              className="btn secondary"
+              href={`https://proclubstracker.com/club/${ea.club_id}?platform=${ea.platform}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Club bei Pro Clubs Tracker ↗
+            </a>
+          )}
+          {hasRole('admin') && <Link className="btn secondary" to="/admin/statistik">Gesamtwerte bearbeiten</Link>}
+        </div>
       </div>
 
       {team.games === 0 && (
