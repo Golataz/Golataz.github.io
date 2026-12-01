@@ -5,6 +5,10 @@ export const PLATFORMS = [
   { key: 'common-gen5', label: 'Konsole / PC (Crossplatform, aktuelle Generation)' },
   { key: 'nx', label: 'Nintendo Switch' },
 ]
+// Name, unter dem die Edge Function in Supabase erreichbar ist (steht am Ende ihrer Adresse: .../functions/v1/<name>).
+// Der Editor von Supabase vergibt manchmal einen eigenen Namen, bei uns: dynamic-task.
+export const EA_FUNCTION = 'dynamic-task'
+
 export const MATCH_TYPES = [
   { key: 'leagueMatch', label: 'Liga-Spiele' },
   { key: 'playoffMatch', label: 'Playoff-Spiele' },
@@ -29,7 +33,7 @@ export async function saveEaSettings(values) {
 
 // Startet die Edge Function. action: 'sync' (abrufen und speichern) oder 'test' (nur abrufen und anzeigen)
 export async function runEaSync(action) {
-  const { data, error } = await supabase.functions.invoke('ea-sync', { body: { action } })
+  const { data, error } = await supabase.functions.invoke(EA_FUNCTION, { body: { action } })
   if (error) {
     let msg = ''
     try {
@@ -37,7 +41,7 @@ export async function runEaSync(action) {
       msg = body?.error ?? ''
     } catch { /* keine Details verfügbar */ }
     if (!msg && /Failed to send|fetch/i.test(error.message ?? '')) {
-      msg = 'Die Edge Function „ea-sync“ ist nicht erreichbar. Wurde sie deployt?'
+      msg = 'Die Edge Function ist nicht erreichbar (Name in src/lib/ea.js: ' + EA_FUNCTION + '). Wurde sie deployt und ist „Enforce JWT Verification“ aus?'
     }
     throw new Error(msg || error.message || 'Synchronisation fehlgeschlagen.')
   }
