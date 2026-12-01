@@ -66,6 +66,13 @@ export async function resolveEaMatch(eaMatchId, action, matchId = null) {
   if (error) throw new Error(friendlyError(error))
 }
 
+// Leert die Merkliste für gelöschte, importierte Spiele (damit sie erneut importiert werden können). Gibt die Anzahl zurück.
+export async function forgetDeletedEaMatches() {
+  const { data, error } = await supabase.rpc('ea_forget_deleted_matches')
+  if (error) throw new Error(friendlyError(error))
+  return data
+}
+
 export async function importEaItems(items) {
   const { data, error } = await supabase.rpc('admin_import_ea_matches', { p_items: items })
   if (error) throw new Error(friendlyError(error))
