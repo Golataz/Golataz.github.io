@@ -4,6 +4,7 @@ import { supabaseConfigured } from '../lib/supabase.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import { listMatches } from '../lib/matches.js'
 import MatchCard from '../components/MatchCard.jsx'
+import SyncStatus from '../components/SyncStatus.jsx'
 
 export default function Results() {
   const { hasAnyRole } = useAuth()
@@ -40,6 +41,7 @@ export default function Results() {
         {canEdit && <Link className="btn" to="/ergebnisse/neu">＋ Spiel hinzufügen</Link>}
       </div>
 
+      <SyncStatus />
       {error && <p className="notice error">{error}</p>}
       {!supabaseConfigured && <p className="card">Supabase ist nicht verbunden, deshalb können die Spiele nicht geladen werden.</p>}
 

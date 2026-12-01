@@ -28,16 +28,16 @@ export default function PlayerStats() {
     }
     setLoading(true)
     Promise.all([listPlayers(), loadStatsData()])
-      .then(([players, { matches, stats }]) => setData({ players, matches, stats }))
+      .then(([players, { matches, stats, playerBaselines }]) => setData({ players, matches, stats, playerBaselines }))
       .catch((e) => setError('Die Statistiken konnten nicht geladen werden: ' + e.message))
       .finally(() => setLoading(false))
   }, [id])
 
   const row = useMemo(
-    () => (data ? computePlayerStats(data.players, data.matches, data.stats).find((r) => r.player.id === id) : null),
+    () => (data ? computePlayerStats(data.players, data.matches, data.stats, data.playerBaselines).find((r) => r.player.id === id) : null),
     [data, id]
   )
-  const log = useMemo(() => (data && row ? playerMatchLog(id, data.matches, data.stats) : []), [data, row, id])
+  const log = useMemo(() => (data && row ? playerMatchLog(id, data.matches, data.stats, row.countsFrom) : []), [data, row, id])
 
   if (loading) return <p className="card">Lade Spielerprofil …</p>
   if (!supabaseConfigured) return <p className="card">Supabase ist nicht verbunden.</p>
@@ -66,6 +66,11 @@ export default function PlayerStats() {
         </div>
       </div>
 
+      {row.manual && (
+        <p className="muted">
+          Gesamtwerte = manuell eingetragene Ausgangswerte plus Leistungen aus Spielen seit {new Date(row.countsFrom).toLocaleDateString('de-DE')}.
+        </p>
+      )}
       <div className="tile-grid">
         <Tile label="Spiele" value={row.games} />
         <Tile label="Tore" value={row.goals} />
@@ -88,13 +93,13 @@ export default function PlayerStats() {
               </tr>
             </thead>
             <tbody>
-              {log.map(({ match, stat, isMotm }) => {
+              {log.map(({ match, stat, isMotm, counted }) => {
                 const outcome = outcomeOf(match.goals_for, match.goals_against)
                 return (
-                  <tr key={match.id}>
+                  <tr key={match.id} className={counted ? '' : 'uncounted'}>
                     <td className="left">
                       <Link to={'/ergebnisse/' + match.id}>gegen {match.opponent}</Link>
-                      <br /><span className="muted">{formatDateTime(match.played_at)}</span>
+                      <br /><span className="muted">{formatDateTime(match.played_at)}{!counted && ' · in den Ausgangswerten enthalten'}</span>
                     </td>
                     <td><span className={'outcome ' + outcome} title={OUTCOME_LABEL[outcome]}>{match.goals_for}:{match.goals_against}</span></td>
                     <td className={stat.goals === 0 ? 'zero' : ''}>{stat.goals}</td>

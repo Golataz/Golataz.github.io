@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import { ROLES } from '../lib/roles.js'
@@ -51,6 +52,7 @@ export default function Admin() {
 
   return (
     <section>
+      <p className="card"><Link to="/admin/statistik">→ Statistik-Verwaltung und EA-Verbindung</Link></p>
       <h2>Benutzer und Rollen</h2>
       <p className="muted">
         {users.length} Konten, davon {waiting} ohne Rolle (warten auf Freigabe). Klicke auf eine Rolle, um sie zu vergeben oder zu entziehen.

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabaseConfigured } from '../lib/supabase.js'
+import { useAuth } from '../auth/AuthContext.jsx'
 import { listPlayers } from '../lib/players.js'
 import { buildRanking, computePlayerStats, computeTeamStats, formatDiff, formatPercent, loadStatsData } from '../lib/stats.js'
 
@@ -45,6 +46,7 @@ function RankList({ title, rows, unitOne, unitMany }) {
 }
 
 export default function Stats() {
+  const { hasRole } = useAuth()
   const [data, setData] = useState(null) // { players, matches, stats }
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -56,13 +58,13 @@ export default function Stats() {
       return
     }
     Promise.all([listPlayers(), loadStatsData()])
-      .then(([players, { matches, stats }]) => setData({ players, matches, stats }))
+      .then(([players, { matches, stats, clubBaseline, playerBaselines }]) => setData({ players, matches, stats, clubBaseline, playerBaselines }))
       .catch((e) => setError('Die Statistiken konnten nicht geladen werden: ' + e.message))
       .finally(() => setLoading(false))
   }, [])
 
-  const team = useMemo(() => (data ? computeTeamStats(data.matches) : null), [data])
-  const rows = useMemo(() => (data ? computePlayerStats(data.players, data.matches, data.stats) : []), [data])
+  const team = useMemo(() => (data ? computeTeamStats(data.matches, data.clubBaseline) : null), [data])
+  const rows = useMemo(() => (data ? computePlayerStats(data.players, data.matches, data.stats, data.playerBaselines) : []), [data])
 
   const sorted = useMemo(() => {
     const factor = sort.dir === 'asc' ? 1 : -1
@@ -87,10 +89,13 @@ export default function Stats() {
         <div>
           <h2>Statistiken</h2>
           <p className="muted">
-            Berechnet aus {team.games === 1 ? '1 abgeschlossenen Spiel' : `${team.games} abgeschlossenen Spielen`}.
+            {team.manual
+              ? `Ausgangswerte (manuell eingetragen) plus ${team.fromMatches.games === 1 ? '1 neues Spiel' : `${team.fromMatches.games} neue Spiele`} seit ${new Date(team.countsFrom).toLocaleDateString('de-DE')}.`
+              : `Berechnet aus ${team.games === 1 ? '1 abgeschlossenen Spiel' : `${team.games} abgeschlossenen Spielen`}.`}{' '}
             Geplante Spiele zählen nicht.
           </p>
         </div>
+        {hasRole('admin') && <Link className="btn secondary" to="/admin/statistik">Gesamtwerte bearbeiten</Link>}
       </div>
 
       {team.games === 0 && (

@@ -17,6 +17,7 @@ import TacticsEditor from './pages/TacticsEditor.jsx'
 import Magazine from './pages/Magazine.jsx'
 import ArticleView from './pages/ArticleView.jsx'
 import ArticleEdit from './pages/ArticleEdit.jsx'
+import StatsAdmin from './pages/StatsAdmin.jsx'
 
 export default function App() {
   return (
@@ -76,6 +77,14 @@ export default function App() {
         />
         <Route path="/login" element={<Login />} />
         <Route path="/konto" element={<Account />} />
+        <Route
+          path="/admin/statistik"
+          element={
+            <RequireRole roles={['admin']}>
+              <StatsAdmin />
+            </RequireRole>
+          }
+        />
         <Route
           path="/admin"
           element={
