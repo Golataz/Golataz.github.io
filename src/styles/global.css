@@ -437,3 +437,4 @@ input[type="datetime-local"] { color-scheme: dark; }
 .review-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .review-actions select { width: auto; max-width: 100%; }
 .form-actions.left { justify-content: flex-start; margin: 10px 0; }
+.page-head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
