@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
-import Logo from '../components/Logo.jsx'
+import { OwnLogo } from '../components/Crest.jsx'
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <Logo size={96} />
+        <OwnLogo size={96} />
         <h1>Alle Lieben Tom</h1>
         <p>EA FC 27 Pro Clubs</p>
       </section>

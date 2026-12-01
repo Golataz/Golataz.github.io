@@ -5,11 +5,13 @@ import { useAuth } from '../auth/AuthContext.jsx'
 import { listMatches } from '../lib/matches.js'
 import MatchCard from '../components/MatchCard.jsx'
 import SyncStatus from '../components/SyncStatus.jsx'
+import { useCrests } from '../lib/crests.js'
 
 export default function Results() {
   const { hasAnyRole } = useAuth()
   const canEdit = hasAnyRole(['admin', 'trainer'])
 
+  const crests = useCrests()
   const [matches, setMatches] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -53,7 +55,7 @@ export default function Results() {
         <div className="squad-group">
           <h3 className="group-title">Anstehende Spiele</h3>
           <div className="match-list">
-            {upcoming.map((m) => <MatchCard key={m.id} match={m} canEdit={canEdit} />)}
+            {upcoming.map((m) => <MatchCard key={m.id} match={m} canEdit={canEdit} crests={{ own: crests.own, opp: crests.byMatch.get(m.id) }} />)}
           </div>
         </div>
       )}
@@ -62,7 +64,7 @@ export default function Results() {
         <div className="squad-group">
           <h3 className="group-title">Gespielte Spiele</h3>
           <div className="match-list">
-            {played.map((m) => <MatchCard key={m.id} match={m} canEdit={canEdit} />)}
+            {played.map((m) => <MatchCard key={m.id} match={m} canEdit={canEdit} crests={{ own: crests.own, opp: crests.byMatch.get(m.id) }} />)}
           </div>
         </div>
       )}

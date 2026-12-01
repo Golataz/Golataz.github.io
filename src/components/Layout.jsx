@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import Logo from './Logo.jsx'
+import { OwnLogo } from './Crest.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
 import { supabaseConfigured } from '../lib/supabase.js'
 
@@ -10,7 +10,7 @@ export default function Layout() {
     <div className="app">
       <header className="topbar">
         <NavLink to="/" className="brand">
-          <Logo size={38} />
+          <OwnLogo size={38} />
           <span>Alle Lieben Tom</span>
         </NavLink>
         <nav className="nav">

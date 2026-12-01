@@ -354,3 +354,9 @@ end;
 $$;
 revoke all on function public.ea_record_sync(boolean, text, integer) from public, anon, authenticated;
 grant execute on function public.ea_record_sync(boolean, text, integer) to service_role;
+
+-- 6) Rechte für den Server-Schlüssel der Edge Function (neuere Supabase-Projekte vergeben sie nicht automatisch)
+grant usage on schema public to service_role;
+grant select, update on public.ea_settings to service_role;
+grant select, insert, update on public.ea_matches to service_role;
+grant select, insert, update on public.matches to service_role;

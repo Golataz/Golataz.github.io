@@ -4,6 +4,7 @@ import { supabaseConfigured } from '../lib/supabase.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import { listPlayers } from '../lib/players.js'
 import { loadEaSettings } from '../lib/ea.js'
+import { OwnLogo } from '../components/Crest.jsx'
 import { buildRanking, computePlayerStats, computeTeamStats, formatDiff, formatPercent, loadStatsData } from '../lib/stats.js'
 
 const COLUMNS = [
@@ -94,7 +95,7 @@ export default function Stats() {
     <section>
       <div className="page-head">
         <div>
-          <h2>Statistiken</h2>
+          <h2 className="with-crest"><OwnLogo size={34} /> Statistiken</h2>
           <p className="muted">
             {team.manual
               ? `Ausgangswerte (manuell eingetragen) plus ${team.fromMatches.games === 1 ? '1 neues Spiel' : `${team.fromMatches.games} neue Spiele`} seit ${new Date(team.countsFrom).toLocaleDateString('de-DE')}.`

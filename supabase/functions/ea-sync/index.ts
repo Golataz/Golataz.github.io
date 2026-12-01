@@ -68,6 +68,13 @@ async function fetchMatches(platform: string, clubId: string, matchType: string)
   return data
 }
 
+function crestId(c: any): string | null {
+  // Laut Community-Quellen steht die Wappen-Kennung in TEAM (bei eigenen Wappen = crestAssetId, sonst teamId)
+  const v = c?.TEAM ?? c?.details?.customKit?.crestAssetId ?? c?.details?.teamId
+  const s = String(v ?? '').trim()
+  return /^\d{1,12}$/.test(s) ? s : null
+}
+
 // Liest ein Spiel. Gibt null zurück, wenn eine nötige Angabe fehlt oder nicht eindeutig ist (dann wird NICHT geraten).
 // Dieselbe Logik steht in src/lib/eaParse.js (für den manuellen Import).
 // deno-lint-ignore no-explicit-any
@@ -94,6 +101,9 @@ function parseMatch(m: any, clubId: string, matchType: string) {
     played_at: new Date(playedMs).toISOString(),
     opponent_club_id: oppIds[0],
     opponent_name: name || `Club ${oppIds[0]}`,
+    opponent_crest: crestId(opp),
+    own_crest: crestId(own),
+    own_club_name: String(own?.details?.name ?? '').trim() || null,
     goals_for: gf,
     goals_against: ga,
     raw: m,
@@ -133,7 +143,10 @@ Deno.serve(async (req) => {
   } catch { /* leerer Body = sync */ }
 
   const { data: s, error: sErr } = await db.from('ea_settings').select('*').eq('id', 1).single()
-  if (sErr || !s) return json({ error: 'EA-Einstellungen nicht gefunden. Wurde die SQL-Migration 07 ausgeführt?' }, 500)
+  if (sErr || !s) {
+    const detail = sErr ? `${sErr.code ?? ''} ${sErr.message}`.trim() : 'keine Zeile mit id = 1'
+    return json({ error: `EA-Einstellungen konnten nicht gelesen werden (${detail}). Wurde die SQL-Migration 07 und der Rechte-Nachtrag 09 ausgeführt?` }, 500)
+  }
 
   if (trigger === 'cron' && !s.enabled) return json({ skipped: 'Automatische Synchronisation ist ausgeschaltet.' })
   if (!s.club_id) return json({ error: 'Es ist noch keine EA-Club-ID eingetragen.' }, 400)

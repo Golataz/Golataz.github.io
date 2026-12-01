@@ -24,6 +24,13 @@ export function parseEaMatches(text, clubId, matchType) {
   return { items, unreadable, total: payload.length }
 }
 
+function crestId(c) {
+  // Laut Community-Quellen steht die Wappen-Kennung in TEAM (bei eigenen Wappen = crestAssetId, sonst teamId)
+  const v = c?.TEAM ?? c?.details?.customKit?.crestAssetId ?? c?.details?.teamId
+  const s = String(v ?? '').trim()
+  return /^\d{1,12}$/.test(s) ? s : null
+}
+
 function parseOne(m, clubId, matchType) {
   if (!m || typeof m !== 'object') return null
   const matchId = m.matchId != null ? String(m.matchId).trim() : ''
@@ -46,6 +53,9 @@ function parseOne(m, clubId, matchType) {
     played_at: new Date(playedMs).toISOString(),
     opponent_club_id: oppIds[0],
     opponent_name: name || `Club ${oppIds[0]}`,
+    opponent_crest: crestId(opp),
+    own_crest: crestId(own),
+    own_club_name: String(own?.details?.name ?? '').trim() || null,
     goals_for: gf,
     goals_against: ga,
     raw: m,

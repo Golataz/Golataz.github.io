@@ -5,6 +5,8 @@ import { useAuth } from '../auth/AuthContext.jsx'
 import { listPlayers } from '../lib/players.js'
 import { OUTCOME_LABEL, formatDateTime, getMatch, matchSides, outcomeOf, plural } from '../lib/matches.js'
 import { PlayerFace } from '../components/PlayerChip.jsx'
+import Crest from '../components/Crest.jsx'
+import { useCrests } from '../lib/crests.js'
 
 // Eine Gruppe wie "Torschützen" mit einer Zeile pro Spieler
 function StatGroup({ title, rows }) {
@@ -28,6 +30,7 @@ export default function MatchReport() {
   const { id } = useParams()
   const { hasAnyRole } = useAuth()
   const canEdit = hasAnyRole(['admin', 'trainer'])
+  const crests = useCrests()
 
   const [data, setData] = useState(null) // { match, stats }
   const [players, setPlayers] = useState([])
@@ -98,9 +101,9 @@ export default function MatchReport() {
           {match.competition && <span className="tag">{match.competition}</span>}
         </div>
         <div className="match-teams big">
-          <span className={'team home' + (sides.ownIsHome ? ' own' : '')}>{sides.home}</span>
+          <span className={'team home' + (sides.ownIsHome ? ' own' : '')}>{sides.home} <Crest id={sides.ownIsHome ? crests.own : crests.byMatch.get(match.id)} size={32} /></span>
           <span className="score">{planned ? 'vs' : `${sides.homeGoals} : ${sides.awayGoals}`}</span>
-          <span className={'team away' + (!sides.ownIsHome ? ' own' : '')}>{sides.away}</span>
+          <span className={'team away' + (!sides.ownIsHome ? ' own' : '')}><Crest id={sides.ownIsHome ? crests.byMatch.get(match.id) : crests.own} size={32} /> {sides.away}</span>
         </div>
         <div>
           {planned ? <span className="outcome planned">Geplant</span> : <span className={'outcome ' + outcome}>{OUTCOME_LABEL[outcome]}</span>}

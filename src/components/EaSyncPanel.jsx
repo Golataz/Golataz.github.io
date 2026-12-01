@@ -3,6 +3,7 @@ import { MATCH_TYPES, PLATFORMS, formatSyncTime, importEaItems, listEaMatches, l
 import { listMatches, formatDateTime } from '../lib/matches.js'
 import { parseEaMatches } from '../lib/eaParse.js'
 import SyncStatus from './SyncStatus.jsx'
+import Crest from './Crest.jsx'
 
 function summary(r) {
   const parts = []
@@ -31,7 +32,7 @@ export default function EaSyncPanel({ onChanged }) {
     try {
       const row = await loadEaSettings()
       setS(row)
-      if (row) setForm({ club_id: row.club_id ?? '', platform: row.platform, match_types: row.match_types, enabled: row.enabled })
+      if (row) setForm({ club_id: row.club_id ?? '', platform: row.platform, match_types: row.match_types, enabled: row.enabled, own_crest: row.own_crest ?? '' })
       setEaMatches(await listEaMatches())
       setOwnMatches(await listMatches())
     } catch (err) {
@@ -64,7 +65,9 @@ export default function EaSyncPanel({ onChanged }) {
       if (id && !/^\d{1,20}$/.test(id)) throw new Error('Die Club-ID besteht nur aus Ziffern.')
       if (form.match_types.length === 0) throw new Error('Bitte mindestens eine Spielart wählen.')
       if (form.enabled && !id) throw new Error('Zum Einschalten wird eine Club-ID benötigt.')
-      await saveEaSettings({ club_id: id || null, platform: form.platform, match_types: form.match_types, enabled: form.enabled })
+      const crest = form.own_crest.trim()
+      if (crest && !/^\d{1,12}$/.test(crest)) throw new Error('Die Wappen-Kennung besteht nur aus Ziffern.')
+      await saveEaSettings({ club_id: id || null, platform: form.platform, match_types: form.match_types, enabled: form.enabled, own_crest: crest || null })
       setMsg('Einstellungen gespeichert.')
       await load()
     })
@@ -138,6 +141,13 @@ export default function EaSyncPanel({ onChanged }) {
           <select value={form.platform} onChange={(e) => setForm({ ...form, platform: e.target.value })}>
             {PLATFORMS.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
           </select>
+        </label>
+        <label>
+          Wappen-Kennung (optional)
+          <input value={form.own_crest} inputMode="numeric" onChange={(e) => setForm({ ...form, own_crest: e.target.value })} placeholder="z. B. 99150608" />
+          <small className="muted">
+            Wird beim Import automatisch aus den EA-Daten gesetzt. Du kannst sie auch von Hand eintragen. Vorschau: <Crest id={form.own_crest.trim()} size={28} />
+          </small>
         </label>
         <div>
           <div className="muted">Welche Spiele übernehmen?</div>

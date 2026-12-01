@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Alle Lieben Tom – Phase 8: Zeitplan für die automatische EA-Synchronisation (alle 20 Minuten)
 -- NICHT einfach ausführen: Erst die zwei Platzhalter unten ersetzen (siehe Anleitung).
--- Voraussetzung: Die Edge Function "ea-sync" ist deployt und das Secret CRON_SECRET ist gesetzt.
+-- Voraussetzung: Die Edge Function (bei uns mit der Adresse .../functions/v1/dynamic-task) ist deployt und das Secret CRON_SECRET ist gesetzt.
 -- Im Dashboard: Database -> Extensions -> "pg_cron" und "pg_net" einschalten.
 -- =====================================================================
 
@@ -12,7 +12,7 @@ select cron.schedule(
   '*/20 * * * *',
   $$
   select net.http_post(
-    url     := 'https://DEIN-PROJEKT.supabase.co/functions/v1/ea-sync',
+    url     := 'https://DEIN-PROJEKT.supabase.co/functions/v1/dynamic-task',
     headers := '{"Content-Type": "application/json", "x-cron-secret": "DEIN-GEHEIMES-PASSWORT"}'::jsonb,
     body    := '{"action": "sync"}'::jsonb
   );
