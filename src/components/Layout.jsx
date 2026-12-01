@@ -4,7 +4,7 @@ import { useAuth } from '../auth/AuthContext.jsx'
 import { supabaseConfigured } from '../lib/supabase.js'
 
 export default function Layout() {
-  const { user, hasRole } = useAuth()
+  const { user, hasRole, hasAnyRole } = useAuth()
 
   return (
     <div className="app">
@@ -20,6 +20,7 @@ export default function Layout() {
           <NavLink to="/ergebnisse">Ergebnisse</NavLink>
           <NavLink to="/statistik">Statistiken</NavLink>
           <NavLink to="/taktik">Taktik</NavLink>
+          {hasAnyRole(['admin', 'trainer', 'reporter', 'player']) && <NavLink to="/live">Live</NavLink>}
           <NavLink to="/troete">Tröte</NavLink>
           {user ? <NavLink to="/konto">Konto</NavLink> : <NavLink to="/login">Login</NavLink>}
           {hasRole('admin') && <NavLink to="/admin">Admin</NavLink>}

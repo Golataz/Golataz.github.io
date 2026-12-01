@@ -18,6 +18,8 @@ import Magazine from './pages/Magazine.jsx'
 import ArticleView from './pages/ArticleView.jsx'
 import ArticleEdit from './pages/ArticleEdit.jsx'
 import StatsAdmin from './pages/StatsAdmin.jsx'
+import LiveList from './pages/LiveList.jsx'
+import LiveBoard from './pages/LiveBoard.jsx'
 
 export default function App() {
   return (
@@ -57,6 +59,22 @@ export default function App() {
         />
         <Route path="/taktik/vorlage/:tplId" element={<TacticsEditor />} />
         <Route path="/taktik/szenario/:id" element={<TacticsEditor />} />
+        <Route
+          path="/live"
+          element={
+            <RequireRole roles={['admin', 'trainer', 'reporter', 'player']}>
+              <LiveList />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/live/:id"
+          element={
+            <RequireRole roles={['admin', 'trainer', 'reporter', 'player']}>
+              <LiveBoard />
+            </RequireRole>
+          }
+        />
         <Route path="/troete" element={<Magazine />} />
         <Route
           path="/troete/neu"

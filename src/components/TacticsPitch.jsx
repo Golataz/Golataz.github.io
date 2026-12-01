@@ -143,7 +143,7 @@ export function TacticsPreview({ data, players }) {
 // ---------- Bedienbares Board ----------
 // mode: 'select' (Marker verschieben) oder eine Pfeilart ('run', 'pass', 'shot', 'shift' = Pfeil ziehen).
 // Verschieben und Zeichnen sind getrennte Modi, damit beim Verschieben nie versehentlich ein Pfeil entsteht.
-export function TacticsBoard({ data, players, editable, mode, selected, onChange, onBegin, onSelect, onNotice }) {
+export function TacticsBoard({ data, players, editable, mode, selected, onChange, onBegin, onSelect, onNotice, onDragStart, onDragEnd }) {
   const svgRef = useRef(null)
   const dataRef = useRef(data)
   dataRef.current = data
@@ -224,6 +224,7 @@ export function TacticsBoard({ data, players, editable, mode, selected, onChange
       if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 4) return
       d.begun = true
       onBegin?.()
+      onDragStart?.(d.id)
     }
     const x = Math.min(1, Math.max(0, pos.x + d.dx))
     const y = Math.min(1, Math.max(0, pos.y + d.dy))
@@ -235,6 +236,7 @@ export function TacticsBoard({ data, players, editable, mode, selected, onChange
     const d = drag.current
     drag.current = null
     if (svgRef.current?.hasPointerCapture?.(e.pointerId)) svgRef.current.releasePointerCapture(e.pointerId)
+    if (d && !d.drawing && d.begun) onDragEnd?.(d.id)
     if (d?.drawing) {
       const a = draft
       setDraft(null)
@@ -248,7 +250,9 @@ export function TacticsBoard({ data, players, editable, mode, selected, onChange
   }
 
   const cancel = () => {
+    const d = drag.current
     drag.current = null
+    if (d && !d.drawing && d.begun) onDragEnd?.(d.id)
     setDraft(null)
   }
 

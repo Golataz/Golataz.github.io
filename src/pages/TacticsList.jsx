@@ -54,7 +54,10 @@ export default function TacticsList() {
           <h2>Taktik</h2>
           <p className="muted">Standardsituationen und eigene Spielzüge. Vorlagen öffnen, anpassen und als eigenes Szenario speichern.</p>
         </div>
-        {canEdit && <Link to="/taktik/neu" className="btn">＋ Neues Szenario</Link>}
+        <div className="tb-actions">
+          <Link to="/live" className="btn secondary">Live-Besprechung</Link>
+          {canEdit && <Link to="/taktik/neu" className="btn">＋ Neues Szenario</Link>}
+        </div>
       </div>
 
       <div className="chip-row">
