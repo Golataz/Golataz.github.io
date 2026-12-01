@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { MATCH_TYPES, PLATFORMS, formatSyncTime, importEaItems, listEaMatches, loadEaSettings, matchTypeLabel, resolveEaMatch, runEaSync, saveEaSettings } from '../lib/ea.js'
+import { MATCH_TYPES, PLATFORMS, forgetDeletedEaMatches, formatSyncTime, importEaItems, listEaMatches, loadEaSettings, matchTypeLabel, resolveEaMatch, runEaSync, saveEaSettings } from '../lib/ea.js'
 import { listMatches, formatDateTime } from '../lib/matches.js'
 import { parseEaMatches } from '../lib/eaParse.js'
 import SyncStatus from './SyncStatus.jsx'
@@ -93,6 +93,13 @@ export default function EaSyncPanel({ onChanged }) {
     const r = await importEaItems(items)
     setMsg(`Import (${total} Spiele gelesen): ` + summary(r) + (unreadable ? `. ${unreadable} nicht lesbar.` : '.'))
     setPasteText('')
+    await after()
+  })
+
+  const forget = () => run('forget', async () => {
+    if (!window.confirm('Alle gelöschten EA-Spiele wieder zum Import freigeben? Bestehende Spiele bleiben unverändert.')) return
+    const n = await forgetDeletedEaMatches()
+    setMsg(n > 0 ? `${n} gelöschte(s) Spiel(e) freigegeben. Sie werden beim nächsten Import wieder angelegt.` : 'Es gab keine gelöschten Spiele, die freigegeben werden müssten.')
     await after()
   })
 
@@ -193,6 +200,11 @@ export default function EaSyncPanel({ onChanged }) {
           )}
         </div>
       )}
+
+      <div className="form-actions left">
+        <button className="btn secondary" onClick={forget} disabled={busy !== ''}>{busy === 'forget' ? 'Gibt frei …' : 'Gelöschte Spiele erneut zulassen'}</button>
+      </div>
+      <p className="muted">Wenn du importierte Spiele gelöscht hast und sie neu importieren willst, nutze diesen Knopf und danach den Import.</p>
 
       {review.length > 0 && (
         <div className="sync-box">
